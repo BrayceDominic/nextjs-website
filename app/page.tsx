@@ -2,130 +2,122 @@ import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-black font-sans">
-      {/* Navbar */}
-      <header className="flex items-center justify-between px-10 py-6 max-w-6xl mx-auto">
-        <h1 className="text-xl font-bold text-black dark:text-white">
-          Nova Agency
-        </h1>
-        <nav className="flex gap-6 text-sm text-zinc-600 dark:text-zinc-400">
-          <a href="#services" className="hover:text-black dark:hover:text-white">Services</a>
-          <a href="#about" className="hover:text-black dark:hover:text-white">About</a>
-          <a href="#contact" className="hover:text-black dark:hover:text-white">Contact</a>
-        </nav>
-      </header>
+    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-zinc-50 via-white to-zinc-100 dark:from-black dark:via-zinc-950 dark:to-black font-sans">
+      
+      {/* Animated Background Circle */}
+      <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full border border-zinc-300 dark:border-zinc-700 animate-spin-slow opacity-40" />
+      <div className="absolute bottom-20 right-10 w-40 h-40 rounded-full bg-black/5 dark:bg-white/5 animate-float" />
 
-      {/* Hero Section */}
-      <section className="flex flex-col items-center text-center px-6 py-24 max-w-4xl mx-auto">
+      {/* Main Content */}
+      <main className="relative z-10 flex flex-col items-center justify-center min-h-screen px-6 text-center">
+        
+        {/* Logo / Icon */}
         <Image
           src="/next.svg"
-          alt="Agency Logo"
-          width={120}
-          height={40}
-          className="mb-6 dark:invert"
+          alt="Brayce Dominic"
+          width={90}
+          height={90}
+          className="mb-8 dark:invert animate-fade-in"
         />
 
-        <h2 className="text-4xl font-bold leading-tight text-black dark:text-white">
-          We Build Digital Products <br /> That Grow Businesses
-        </h2>
+        {/* Headline */}
+        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-white animate-slide-up">
+          Welcome to the World of <br />
+          <span className="bg-gradient-to-r from-black to-zinc-600 dark:from-white dark:to-zinc-400 bg-clip-text text-transparent">
+            Innovation
+          </span>
+        </h1>
 
-        <p className="mt-6 max-w-xl text-lg text-zinc-600 dark:text-zinc-400">
-          Nova Agency helps startups and companies design, build, and scale
-          modern web and mobile applications.
+        {/* Subheadline */}
+        <p className="mt-6 max-w-2xl text-lg md:text-xl text-zinc-600 dark:text-zinc-400 animate-slide-up delay-150">
+          Crafted by <span className="font-semibold text-black dark:text-white">Brayce Dominic</span> —  
+          a software engineer building scalable, impactful, and future-ready digital products.
         </p>
 
-        <div className="mt-8 flex gap-4">
+        {/* Links */}
+        <div className="mt-10 flex flex-col sm:flex-row gap-4 animate-slide-up delay-300">
           <a
-            href="#contact"
-            className="rounded-full bg-black px-6 py-3 text-white transition hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
+            href="https://github.com/braycedominic"
+            target="_blank"
+            className="rounded-full bg-black px-8 py-4 text-white font-medium transition hover:scale-105 hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
           >
-            Get Started
+            GitHub Repository
           </a>
-          <a
-            href="#services"
-            className="rounded-full border border-zinc-300 px-6 py-3 text-black hover:bg-zinc-100 dark:border-zinc-700 dark:text-white dark:hover:bg-zinc-900"
-          >
-            Our Services
-          </a>
-        </div>
-      </section>
-
-      {/* Services Section */}
-      <section id="services" className="px-6 py-20 bg-white dark:bg-zinc-950">
-        <div className="max-w-6xl mx-auto">
-          <h3 className="text-3xl font-semibold text-center text-black dark:text-white">
-            What We Do
-          </h3>
-
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 md:grid-cols-3">
-            {[
-              {
-                title: "Web Development",
-                desc: "Fast, responsive, and scalable websites using modern technologies.",
-              },
-              {
-                title: "Mobile Apps",
-                desc: "Cross-platform mobile apps with great user experience.",
-              },
-              {
-                title: "UI/UX Design",
-                desc: "Clean, intuitive designs focused on users and business goals.",
-              },
-            ].map((service, index) => (
-              <div
-                key={index}
-                className="rounded-xl border border-zinc-200 p-6 dark:border-zinc-800"
-              >
-                <h4 className="text-lg font-semibold text-black dark:text-white">
-                  {service.title}
-                </h4>
-                <p className="mt-3 text-zinc-600 dark:text-zinc-400">
-                  {service.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="px-6 py-20">
-        <div className="max-w-4xl mx-auto text-center">
-          <h3 className="text-3xl font-semibold text-black dark:text-white">
-            About Nova Agency
-          </h3>
-          <p className="mt-6 text-lg text-zinc-600 dark:text-zinc-400">
-            We are a small team of designers and developers passionate about
-            creating impactful digital solutions. We focus on quality,
-            performance, and long-term success.
-          </p>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section
-        id="contact"
-        className="px-6 py-20 bg-black text-white dark:bg-white dark:text-black"
-      >
-        <div className="max-w-4xl mx-auto text-center">
-          <h3 className="text-3xl font-semibold">Let’s Work Together</h3>
-          <p className="mt-4 text-lg opacity-80">
-            Have a project in mind? Let’s build something great.
-          </p>
 
           <a
-            href="mailto:hello@novaagency.com"
-            className="inline-block mt-8 rounded-full bg-white px-8 py-3 text-black font-medium hover:bg-zinc-200 dark:bg-black dark:text-white dark:hover:bg-zinc-800"
+            href="https://braycedominic.vercel.app"
+            target="_blank"
+            className="rounded-full border border-zinc-300 px-8 py-4 text-black font-medium transition hover:scale-105 hover:bg-zinc-100 dark:border-zinc-700 dark:text-white dark:hover:bg-zinc-900"
           >
-            Contact Us
+            Portfolio Website
           </a>
         </div>
-      </section>
+      </main>
 
       {/* Footer */}
-      <footer className="py-6 text-center text-sm text-zinc-500 dark:text-zinc-400">
-        © {new Date().getFullYear()} Nova Agency. All rights reserved.
+      <footer className="absolute bottom-6 w-full text-center text-sm text-zinc-500 dark:text-zinc-400">
+        © {new Date().getFullYear()} Brayce Dominic — Innovating the Future
       </footer>
+
+      {/* Animations */}
+      <style jsx>{`
+        .animate-spin-slow {
+          animation: spin 20s linear infinite;
+        }
+        .animate-float {
+          animation: float 6s ease-in-out infinite;
+        }
+        .animate-fade-in {
+          animation: fadeIn 1.2s ease forwards;
+        }
+        .animate-slide-up {
+          animation: slideUp 1s ease forwards;
+        }
+        .delay-150 {
+          animation-delay: 0.15s;
+        }
+        .delay-300 {
+          animation-delay: 0.3s;
+        }
+
+        @keyframes spin {
+          from {
+            transform: rotate(0deg);
+          }
+          to {
+            transform: rotate(360deg);
+          }
+        }
+
+        @keyframes float {
+          0%, 100% {
+            transform: translateY(0);
+          }
+          50% {
+            transform: translateY(-15px);
+          }
+        }
+
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+          }
+          to {
+            opacity: 1;
+          }
+        }
+
+        @keyframes slideUp {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      `}</style>
     </div>
   );
 }
